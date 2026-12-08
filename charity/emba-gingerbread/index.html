@@ -6,7 +6,7 @@
 <meta name="description" content="把愛畫進薑餅裡｜長庚大學 EMBA 聖誕公益行動：彩繪薑餅人。每買一份，我們多捐兩片。">
 <meta property="og:title" content="把愛畫進薑餅裡｜彩繪薑餅人 聖誕公益行動">
 <meta property="og:description" content="12/26（六）午間・管理大樓七樓。每買一份，我們多捐兩片；讓每一份色彩都成為祝福。">
-<meta property="og:image" content="https://regine843005-debug.github.io/market/emba-gingerbread/poster.jpg">
+<meta property="og:image" content="https://regine843005-debug.github.io/market/charity/emba-gingerbread/poster.jpg">
 <title>把愛畫進薑餅裡｜彩繪薑餅人 聖誕公益行動</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,6 +152,11 @@
   .confirm-slip .k{color:var(--ink-soft);flex-shrink:0;}
   .confirm-slip .v{text-align:right;font-weight:700;color:var(--pine);}
 
+  .join{padding:34px 18px 0;}
+  .join-card{border:1px solid rgba(201,162,90,.5);border-radius:10px;padding:24px 22px;text-align:center;background:rgba(251,246,234,.05);}
+  .join-t{font-weight:900;font-size:17px;color:var(--ivory);letter-spacing:.08em;}
+  .join-card p{font-size:13.5px;line-height:1.9;color:#CFC3A5;margin-top:8px;}
+  .join-btn{display:block;margin-top:16px;background:#06C755;color:#fff;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:.15em;padding:14px;border-radius:6px;box-shadow:0 10px 20px -12px rgba(6,199,85,.8);}
   footer{text-align:center;padding:48px 20px 56px;font-size:12px;letter-spacing:.12em;color:#8C9A8E;}
   footer .script{font-size:26px;display:block;margin-bottom:6px;}
 </style>
@@ -305,6 +310,15 @@
     </div>
   </div>
 
+
+  <div class="join" id="joinBlock">
+    <div class="join-card">
+      <div class="join-t">願意加入我們的官方 LINE 嗎？</div>
+      <p>加入後就能進入 iDream 廚房的購物車。</p>
+      <a class="join-btn" id="joinBtn" href="#" target="_blank" rel="noopener">加入官方 LINE</a>
+    </div>
+  </div>
+
   <footer><span class="script gold">Merry Christmas</span>© Farm新食｜活動．課程．餐會。All Rights Reserved.</footer>
 </div>
 
@@ -317,6 +331,9 @@
 
   // 這一頁要用自己的 LIFF App（Endpoint URL＝這一頁的完整網址），建好後把 ID 填在這裡
   const LIFF_ID = 'REPLACE_WITH_NEW_LIFF_ID';
+  // 「加入官方 LINE」按鈕要導向的購物車頁面（iDream 購物車 LIFF）
+  const CART_URL = 'https://liff.line.me/2010286983-KluFiWkX';
+  document.getElementById('joinBtn').href = CART_URL;
   let lineUserId = '';
   let lineDisplayName = '';
 
