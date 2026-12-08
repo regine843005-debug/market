@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="把愛畫進薑餅裡｜長庚大學 EMBA 聖誕公益行動：彩繪薑餅人。每買一份，我們多捐兩片。">
+<meta property="og:title" content="把愛畫進薑餅裡｜彩繪薑餅人 聖誕公益行動">
+<meta property="og:description" content="12/26（六）午間・管理大樓七樓。每買一份，我們多捐兩片；讓每一份色彩都成為祝福。">
+<meta property="og:image" content="https://regine843005-debug.github.io/market/emba-gingerbread/poster.jpg">
+<title>把愛畫進薑餅裡｜彩繪薑餅人 聖誕公益行動</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Cinzel:wght@600;700&family=Great+Vibes&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root{
+    --night:#0E271F;
+    --pine:#13352B;
+    --pine-2:#1B4636;
+    --ivory:#FBF6EA;
+    --ivory-2:#F3EAD5;
+    --cream:#F4ECD8;
+    --ink:#2B2520;
+    --ink-soft:#6E6253;
+    --gold:#C9A25A;
+    --gold-lt:#E9CF8E;
+    --berry:#8E1E24;
+    --line:#E2D5B8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    color:var(--cream);
+    font-family:"Noto Serif TC",serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    background:var(--night);
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 18%, rgba(241,217,154,.55), transparent 60%),
+      radial-gradient(1px 1px at 78% 8%, rgba(241,217,154,.5), transparent 60%),
+      radial-gradient(1.4px 1.4px at 64% 42%, rgba(241,217,154,.35), transparent 60%),
+      radial-gradient(1px 1px at 30% 70%, rgba(241,217,154,.4), transparent 60%),
+      radial-gradient(1.2px 1.2px at 88% 82%, rgba(241,217,154,.4), transparent 60%),
+      radial-gradient(120% 60% at 50% 0%, #1B4636 0%, #13352B 45%, #0E271F 100%);
+    background-size:240px 240px,300px 300px,260px 260px,220px 220px,280px 280px,100% 100%;
+    background-attachment:fixed;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+  .gold{
+    background:linear-gradient(100deg,#9C7631 0%,#E9CF8E 28%,#FFF1C4 42%,#C9A25A 58%,#F0D9A0 78%,#9C7631 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  .poster-hero{padding:18px 18px 0;}
+  .poster-hero img{width:100%;display:block;border-radius:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);}
+
+  .hero{padding:44px 24px 10px;text-align:center;}
+  .eyebrow{font-family:"Cinzel",serif;font-weight:700;font-size:11px;letter-spacing:.38em;}
+  .script{font-family:"Great Vibes",cursive;font-size:44px;line-height:1.1;margin-top:8px;}
+  .hero h1{font-weight:900;font-size:32px;letter-spacing:.14em;color:var(--ivory);margin-top:4px;}
+  .kicker{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;font-weight:700;font-size:14px;letter-spacing:.3em;color:var(--gold-lt);}
+  .kicker b{width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+  .kicker b:last-child{transform:scaleX(-1);}
+
+  .ribbon{margin:30px 18px 0;position:relative;text-align:center;background:linear-gradient(#A82C31,#7C1A1F);color:var(--ivory);
+    font-weight:700;font-size:15px;letter-spacing:.12em;line-height:1.8;padding:14px 18px;box-shadow:0 10px 20px -10px rgba(0,0,0,.6);}
+  .ribbon:before{content:"";position:absolute;inset:4px 0;border-top:1px dashed rgba(241,217,154,.55);border-bottom:1px dashed rgba(241,217,154,.55);}
+
+  .section-title{text-align:center;padding:0 0 18px;}
+  .section-title .en{font-family:"Cinzel",serif;font-weight:700;font-size:10.5px;letter-spacing:.4em;}
+  .section-title .zh{font-weight:900;font-size:20px;letter-spacing:.2em;color:var(--ivory);margin-top:4px;}
+  .section-title .zh:after{content:"✦";display:block;font-size:10px;color:var(--gold);margin-top:8px;letter-spacing:0;}
+
+  .story{padding:52px 26px 6px;}
+  .story p{font-size:15px;line-height:2.05;color:var(--cream);margin-bottom:14px;}
+  .story p b{color:var(--gold-lt);font-weight:700;}
+  .story .quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:#CFC3A5;text-align:center;margin:6px 0 18px;}
+  .story .note{font-size:12.5px;color:#B9AE94;line-height:1.9;border-left:2px solid var(--gold);padding-left:12px;margin-top:6px;}
+  .story .note a{color:var(--gold-lt);}
+
+  .card{background:var(--ivory);color:var(--ink);border-radius:10px;position:relative;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);}
+  .card:before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:6px;pointer-events:none;}
+
+  .info{padding:52px 18px 6px;}
+  .info-card{padding:14px 26px;}
+  .info-row{display:flex;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);position:relative;}
+  .info-row:last-child{border-bottom:none;}
+  .info-row .k{flex-shrink:0;width:52px;font-size:13px;font-weight:700;color:var(--berry);letter-spacing:.2em;padding-top:2px;}
+  .info-row .v{font-size:15px;line-height:1.8;}
+  .info-row .v small{display:block;color:var(--ink-soft);font-size:13px;margin-top:2px;}
+
+  .give{padding:52px 18px 6px;}
+  .give-card{padding:26px 26px;text-align:center;}
+  .give-card .h{font-weight:900;font-size:19px;color:var(--berry);letter-spacing:.08em;}
+  .give-card p{font-size:14px;line-height:2;color:var(--ink);margin-top:10px;}
+  .give-card p b{color:var(--pine);}
+  .give-card .sig{font-family:"Great Vibes",cursive;font-size:24px;color:#9C7631;margin-top:8px;}
+
+  .sessions{padding:52px 18px 6px;}
+  .session-list{display:flex;flex-direction:column;gap:12px;}
+  .session-card{display:flex;align-items:center;gap:14px;background:rgba(251,246,234,.06);border:1.5px solid rgba(201,162,90,.45);border-radius:10px;padding:16px;cursor:pointer;position:relative;transition:background .15s,border-color .15s;}
+  .session-card input{position:absolute;opacity:0;pointer-events:none;}
+  .session-card.selected{background:var(--ivory);border-color:var(--gold);}
+  .session-icon{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cinzel",serif;font-weight:700;font-size:16px;color:var(--gold-lt);}
+  .session-card.selected .session-icon{background:var(--pine);}
+  .session-main{flex:1;}
+  .session-title{font-size:16px;font-weight:700;color:var(--ivory);letter-spacing:.1em;}
+  .session-date{font-size:13px;color:#CFC3A5;margin-top:2px;}
+  .session-card.selected .session-title{color:var(--pine);}
+  .session-card.selected .session-date{color:var(--ink-soft);}
+  .session-check{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(201,162,90,.6);display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;}
+  .session-card.selected .session-check{border-color:var(--berry);background:var(--berry);color:var(--ivory);}
+
+  .form-section{padding:40px 18px 6px;}
+  .form-card{padding:28px 24px 28px;}
+  .line-status{display:flex;align-items:center;gap:8px;background:#EEF3EF;border:1px solid var(--pine);border-radius:8px;padding:10px 14px;margin-bottom:18px;font-size:12.5px;color:var(--pine);font-weight:700;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--pine);letter-spacing:.12em;margin-bottom:8px;}
+  .field .req{color:var(--berry);}
+  .field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:12px 13px;font-family:"Noto Serif TC",serif;font-size:15px;color:var(--ink);background:#fff;outline:none;}
+  .field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,90,.18);}
+  .field textarea{resize:vertical;min-height:72px;}
+  .stepper{display:flex;align-items:center;gap:14px;}
+  .stepper-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--pine);font-size:18px;font-weight:700;cursor:pointer;}
+  .stepper-btn:disabled{opacity:0.35;cursor:not-allowed;}
+  .stepper-val{font-family:"Cinzel",serif;font-size:24px;font-weight:700;color:var(--pine);min-width:26px;text-align:center;}
+  .stepper-label{font-size:13px;color:var(--ink-soft);}
+  .radio-row{display:flex;gap:10px;}
+  .radio-opt{flex:1;width:auto;text-align:center;border:1px solid var(--line);border-radius:6px;padding:11px;font-size:14px;color:var(--ink-soft);cursor:pointer;background:#fff;}
+  .radio-opt.selected{border-color:var(--pine);color:var(--ivory);font-weight:700;background:var(--pine);}
+  .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 4px;margin:6px 0 18px;font-size:14px;color:var(--ink-soft);letter-spacing:.1em;}
+  .total b{font-family:"Cinzel",serif;font-size:24px;color:var(--berry);letter-spacing:0;}
+  .total .gift{display:block;font-size:12px;color:var(--pine);letter-spacing:.05em;margin-top:2px;}
+  .submit-btn{width:100%;border:none;border-radius:6px;background:linear-gradient(#A82C31,#7C1A1F);color:var(--ivory);font-family:"Noto Serif TC",serif;font-size:17px;font-weight:700;letter-spacing:.3em;padding:16px;cursor:pointer;box-shadow:0 10px 20px -10px rgba(142,30,36,.8);}
+  .submit-btn:disabled{background:#C7BDB5;box-shadow:none;cursor:not-allowed;}
+  .submit-note{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:12px;line-height:1.7;}
+  .error-msg{font-size:12.5px;color:var(--berry);margin-top:10px;text-align:center;display:none;}
+
+  .success{display:none;padding:40px 18px 0;text-align:center;}
+  .success-card{padding:38px 24px;}
+  .success .script{font-size:38px;color:#9C7631;}
+  .success h3{color:var(--pine);font-size:19px;margin:6px 0 10px;letter-spacing:.08em;}
+  .success p{font-size:14px;color:var(--ink-soft);line-height:1.9;}
+  .confirm-slip{text-align:left;border-top:1px solid var(--line);margin:18px 0 0;font-size:14px;}
+  .confirm-slip .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:9px 2px;}
+  .confirm-slip .k{color:var(--ink-soft);flex-shrink:0;}
+  .confirm-slip .v{text-align:right;font-weight:700;color:var(--pine);}
+
+  footer{text-align:center;padding:48px 20px 56px;font-size:12px;letter-spacing:.12em;color:#8C9A8E;}
+  footer .script{font-size:26px;display:block;margin-bottom:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="poster-hero">
+    <img src="poster.jpg" alt="把愛畫進薑餅裡 彩繪薑餅人聖誕公益行動 12月26日（六）午間 管理大樓七樓">
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow gold">CHANG GUNG EMBA · CHRISTMAS CHARITY</div>
+    <div class="script gold">Merry Christmas</div>
+    <h1>把愛畫進薑餅裡</h1>
+    <div class="kicker"><b></b>彩繪薑餅人．聖誕公益行動<b></b></div>
+  </div>
+
+  <div class="ribbon">每買一份，我們多捐兩片；<br>讓每一份色彩都成為祝福。</div>
+
+  <div class="story">
+    <div class="section-title"><div class="en gold">THE STORY OF GINGERBREAD</div><div class="zh">薑餅的故事</div></div>
+    <p class="quote">From the festive fairs of medieval Europe</p>
+    <p>薑餅不是聖誕節才出現的點心。在中世紀歐洲，它常見於<b>節慶與市集</b>，也會被做成花鳥、動物或人物的造型。到了都鐸王朝，薑餅也出現在宴席與慶典中；相傳伊莉莎白一世女王曾讓人依照賓客的模樣，做成人形薑餅。</p>
+    <p>後來薑餅和聖誕節連在一起，是因為它長久以來屬於<b>冬季節慶與分享</b>的烘焙傳統，也成為許多人在聖誕季節親手烘焙、裝飾、送給親友的一份心意。</p>
+    <p>薑餅人的每個表情、每種顏色都不一樣，就像每個人都值得被看見，也值得擁有屬於自己的色彩。薑餅人不是天生就代表公益，<b>這次，我們想賦予它新的意義。</b></p>
+    <p>這個聖誕節，我們邀請長庚大學 EMBA 的學弟妹一起彩繪薑餅人。我們想讓這份甜點從課堂出發，成為一份真實的陪伴與祝福；也讓公益不只是捐贈，而是<b>一起參與、一起分享、一起把溫暖送出去。</b></p>
+    <div class="note">歷史參考：<a href="https://www.smithsonianmag.com/arts-culture/a-brief-history-of-gingerbread-50050265/" target="_blank" rel="noopener">Smithsonian</a>、<a href="https://www.english-heritage.org.uk/visit/inspire-me/5-things-you-might-not-know-about-gingerbread/" target="_blank" rel="noopener">English Heritage</a></div>
+  </div>
+
+  <div class="info" id="event-details">
+    <div class="section-title"><div class="en gold">EVENT DETAILS</div><div class="zh">活動資訊</div></div>
+    <div class="card info-card">
+      <div class="info-row"><div class="k">日期</div><div class="v">12 月 26 日（六）午間</div></div>
+      <div class="info-row"><div class="k">梯次</div><div class="v">第一梯 12:25–12:55<br>第二梯 12:55–13:25</div></div>
+      <div class="info-row"><div class="k">地點</div><div class="v">管理大樓 七樓</div></div>
+      <div class="info-row"><div class="k">材料</div><div class="v">每份 $180<small>兩片大薑餅人與糖霜，另含兩片愛心小薑餅人</small></div></div>
+      <div class="info-row"><div class="k">付款</div><div class="v">現場付款或 LINE Pay<small>滿 10 人開課</small></div></div>
+    </div>
+  </div>
+
+  <div class="give">
+    <div class="card give-card">
+      <div class="h">每一份，都多兩片祝福</div>
+      <p>每購買一份材料，我們就加捐兩片小薑餅人，<br>完成後妥善包裝，送往<br><b>桃園安康啟智教養院</b>與<b>中和明新兒童發展中心</b>。</p>
+      <div class="sig">with love, 力菁</div>
+    </div>
+  </div>
+
+  <div class="sessions">
+    <div class="section-title"><div class="en gold">CHOOSE YOUR SESSION</div><div class="zh">選擇梯次</div></div>
+    <div class="session-list" id="sessionList">
+      <label class="session-card selected" data-session="第一梯">
+        <input type="radio" name="session" value="第一梯" checked>
+        <div class="session-icon">I</div>
+        <div class="session-main"><div class="session-title">第一梯</div><div class="session-date">12/26（六）12:25–12:55</div></div>
+        <div class="session-check">✓</div>
+      </label>
+      <label class="session-card" data-session="第二梯">
+        <input type="radio" name="session" value="第二梯">
+        <div class="session-icon">II</div>
+        <div class="session-main"><div class="session-title">第二梯</div><div class="session-date">12/26（六）12:55–13:25</div></div>
+        <div class="session-check">✓</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-title"><div class="en gold">REGISTRATION</div><div class="zh">報名資料</div></div>
+    <div class="card form-card">
+      <div class="line-status" id="lineStatus" style="display:none;"></div>
+      <form id="regForm">
+        <div class="field">
+          <label>份數 <span class="req">*</span></label>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" id="countMinus">－</button>
+            <div class="stepper-val" id="countVal">1</div>
+            <button type="button" class="stepper-btn" id="countPlus">＋</button>
+            <div class="stepper-label">份（每份 $180）</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>姓名 <span class="req">*</span></label>
+          <input type="text" id="fName" placeholder="你的姓名">
+        </div>
+        <div class="field">
+          <label>手機 <span class="req">*</span></label>
+          <input type="tel" id="fPhone" placeholder="方便聯繫的手機號碼">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="fEmail" placeholder="選填，留了會收到報名確認信">
+        </div>
+        <div class="field">
+          <label>付款方式 <span class="req">*</span></label>
+          <div class="radio-row" id="payRow">
+            <div class="radio-opt selected" data-pay="現場付款">現場付款</div>
+            <div class="radio-opt" data-pay="LINE Pay">LINE Pay</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>備註</label>
+          <textarea id="fNote" placeholder="選填"></textarea>
+        </div>
+        <div class="total"><span>應付金額<span class="gift" id="giftVal">＋ 捐出 2 片愛心小薑餅人</span></span><b id="totalVal">$180</b></div>
+        <button type="submit" class="submit-btn" id="submitBtn">我要報名</button>
+        <div class="error-msg" id="errorMsg">請確認梯次、姓名和手機都有填寫</div>
+        <div class="submit-note">滿 10 人開課，確定開課後會再通知你</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="success" id="successBlock">
+    <div class="card success-card">
+      <div class="script">Thank you</div>
+      <h3>報名收到了，謝謝你的愛心！</h3>
+      <p>你的色彩，會變成送給孩子們的祝福。<br>滿 10 人開課後會再通知你。</p>
+      <div class="confirm-slip" id="confirmSlip"></div>
+    </div>
+  </div>
+
+  <footer><span class="script gold">Merry Christmas</span>© Farm新食｜活動．課程．餐會。All Rights Reserved.</footer>
+</div>
+
+<script>
+  const EVENT_ID = 'emba-gingerbread001';
+  const EVENT_NAME = 'EMBA 公益活動：彩繪薑餅人';
+  const PRICE = 180;
+  const MAX_COUNT = 10;
+  const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxy4c5tFj4lIWG2cQGTf2MvoE9HZvHGwdqp28elN60uxlS-jjSfKF7W5LbKSoECxZlv/exec';
+
+  // 這一頁要用自己的 LIFF App（Endpoint URL＝這一頁的完整網址），建好後把 ID 填在這裡
+  const LIFF_ID = 'REPLACE_WITH_NEW_LIFF_ID';
+  let lineUserId = '';
+  let lineDisplayName = '';
+
+  async function initLiff() {
+    if (!LIFF_ID || LIFF_ID.indexOf('REPLACE') === 0) return;
+    try {
+      await liff.init({ liffId: LIFF_ID });
+      if (!liff.isLoggedIn()) {
+        // 非強制登入：一般瀏覽器也能直接填表
+        console.warn('尚未登入 LINE，以訪客模式繼續');
+        return;
+      }
+      const profile = await liff.getProfile();
+      lineUserId = profile.userId;
+      lineDisplayName = profile.displayName;
+      const statusEl = document.getElementById('lineStatus');
+      statusEl.textContent = 'LINE 帳號已連動：' + lineDisplayName;
+      statusEl.style.display = 'flex';
+      const nameEl = document.getElementById('fName');
+      if (!nameEl.value) nameEl.value = lineDisplayName;
+    } catch (err) {
+      console.warn('LIFF 初始化失敗（可能是在一般瀏覽器開啟）：', err);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', initLiff);
+
+  const sessionList = document.getElementById('sessionList');
+  const payRow = document.getElementById('payRow');
+  const form = document.getElementById('regForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const countVal = document.getElementById('countVal');
+  const countMinus = document.getElementById('countMinus');
+  const countPlus = document.getElementById('countPlus');
+  const totalVal = document.getElementById('totalVal');
+  let count = 1;
+  let payMethod = '現場付款';
+
+  sessionList.querySelectorAll('.session-card').forEach(card => {
+    card.addEventListener('click', () => {
+      sessionList.querySelectorAll('.session-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      card.querySelector('input').checked = true;
+    });
+  });
+
+  payRow.querySelectorAll('.radio-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      payRow.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      payMethod = opt.dataset.pay;
+    });
+  });
+
+  function renderCount() {
+    countVal.textContent = count;
+    countMinus.disabled = count <= 1;
+    countPlus.disabled = count >= MAX_COUNT;
+    totalVal.textContent = '$' + (count * PRICE).toLocaleString();
+    document.getElementById('giftVal').textContent = '＋ 捐出 ' + (count * 2) + ' 片愛心小薑餅人';
+  }
+  countMinus.addEventListener('click', () => { if (count > 1) { count--; renderCount(); } });
+  countPlus.addEventListener('click', () => { if (count < MAX_COUNT) { count++; renderCount(); } });
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorMsg.style.display = 'none';
+    const name = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const email = document.getElementById('fEmail').value.trim();
+    const note = document.getElementById('fNote').value.trim();
+    const selectedCard = sessionList.querySelector('.session-card.selected');
+
+    if (!selectedCard || !name || !phone || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+      errorMsg.textContent = '請確認梯次、姓名和手機都有填寫，Email 格式也要正確';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    const session = selectedCard.dataset.session;
+    const sessionTime = selectedCard.querySelector('.session-date').textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送出中…';
+
+    const payload = {
+      action: 'saveRegistration',
+      eventId: EVENT_ID,
+      eventName: EVENT_NAME,
+      session: session,
+      sessionTime: sessionTime,
+      peopleCount: count,
+      name: name,
+      phone: phone,
+      email: email,
+      payMethod: payMethod,
+      note: note,
+      lineId: lineUserId,
+      displayName: lineDisplayName,
+    };
+
+    try {
+      const res = await fetch(WEBAPP_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const result = await res.json();
+      if (!result || result.status !== 'success') throw new Error((result && result.message) || '後端回傳失敗');
+
+      document.getElementById('confirmSlip').innerHTML = `
+        <div class="row"><div class="k">活動</div><div class="v">把愛畫進薑餅裡</div></div>
+        <div class="row"><div class="k">梯次</div><div class="v">${esc(session)}　${esc(sessionTime)}</div></div>
+        <div class="row"><div class="k">地點</div><div class="v">管理大樓 七樓</div></div>
+        <div class="row"><div class="k">份數</div><div class="v">${count} 份</div></div>
+        <div class="row"><div class="k">愛心捐出</div><div class="v">${count * 2} 片小薑餅人</div></div>
+        <div class="row"><div class="k">應付金額</div><div class="v">$${(count * PRICE).toLocaleString()}</div></div>
+        <div class="row"><div class="k">付款方式</div><div class="v">${esc(payMethod)}</div></div>`;
+      form.closest('.form-section').style.display = 'none';
+      document.querySelector('.sessions').style.display = 'none';
+      document.getElementById('successBlock').style.display = 'block';
+      document.getElementById('successBlock').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) {
+      console.error('報名送出失敗', err);
+      errorMsg.textContent = '網路連線異常，請稍後再試一次';
+      errorMsg.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = '我要報名';
+    }
+  });
+
+  renderCount();
+</script>
+</body>
+</html>
