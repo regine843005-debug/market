@@ -117,8 +117,9 @@
   .field{margin-bottom:18px;}
   .field label{display:block;font-size:13px;font-weight:700;color:var(--pine);letter-spacing:.12em;margin-bottom:8px;}
   .field .req{color:var(--berry);}
-  .field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:12px 13px;font-family:"Noto Serif TC",serif;font-size:15px;color:var(--ink);background:#fff;outline:none;}
-  .field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,90,.18);}
+  .field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:6px;padding:12px 13px;font-family:"Noto Serif TC",serif;font-size:15px;color:var(--ink);background:#fff;outline:none;}
+  .field select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A25A' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px;}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,90,.18);}
   .field textarea{resize:vertical;min-height:72px;}
   .stepper{display:flex;align-items:center;gap:14px;}
   .stepper-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--pine);font-size:18px;font-weight:700;cursor:pointer;}
@@ -183,7 +184,7 @@
       <div class="info-row"><div class="k">梯次</div><div class="v">第一梯 12:25–12:55<br>第二梯 12:55–13:25</div></div>
       <div class="info-row"><div class="k">地點</div><div class="v">管理大樓 七樓</div></div>
       <div class="info-row"><div class="k">材料</div><div class="v">每份 $180<small>兩片大薑餅人與糖霜，另含兩片愛心小薑餅人</small></div></div>
-      <div class="info-row"><div class="k">付款</div><div class="v">現場付款或 LINE Pay<small>滿 10 人開課</small></div></div>
+      <div class="info-row"><div class="k">付款</div><div class="v">現金或 LINE Pay<small>滿 10 人開課</small></div></div>
     </div>
   </div>
 
@@ -228,6 +229,18 @@
           </div>
         </div>
         <div class="field">
+          <label>班級 <span class="req">*</span></label>
+          <select id="fClass">
+            <option value="">請選擇班級</option>
+            <option>114經管組</option>
+            <option>114醫管組</option>
+            <option>114資管組</option>
+            <option>115經管組</option>
+            <option>115醫管組</option>
+            <option>115資管組</option>
+          </select>
+        </div>
+        <div class="field">
           <label>姓名 <span class="req">*</span></label>
           <input type="text" id="fName" placeholder="你的姓名">
         </div>
@@ -242,7 +255,7 @@
         <div class="field">
           <label>付款方式 <span class="req">*</span></label>
           <div class="radio-row" id="payRow">
-            <div class="radio-opt selected" data-pay="現場付款">現場付款</div>
+            <div class="radio-opt selected" data-pay="現金">現金</div>
             <div class="radio-opt" data-pay="LINE Pay">LINE Pay</div>
           </div>
         </div>
@@ -252,7 +265,7 @@
         </div>
         <div class="total"><span>應付金額<span class="gift" id="giftVal">＋ 捐出 2 片愛心小薑餅人</span></span><b id="totalVal">$180</b></div>
         <button type="submit" class="submit-btn" id="submitBtn">我要報名</button>
-        <div class="error-msg" id="errorMsg">請確認梯次、姓名和手機都有填寫</div>
+        <div class="error-msg" id="errorMsg">請確認梯次、班級、姓名和手機都有填寫</div>
         <div class="submit-note">滿 10 人開課，確定開課後會再通知你</div>
       </form>
     </div>
@@ -315,7 +328,7 @@
   const countPlus = document.getElementById('countPlus');
   const totalVal = document.getElementById('totalVal');
   let count = 1;
-  let payMethod = '現場付款';
+  let payMethod = '現金';
 
   sessionList.querySelectorAll('.session-card').forEach(card => {
     card.addEventListener('click', () => {
@@ -350,14 +363,15 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorMsg.style.display = 'none';
+    const className = document.getElementById('fClass').value;
     const name = document.getElementById('fName').value.trim();
     const phone = document.getElementById('fPhone').value.trim();
     const email = document.getElementById('fEmail').value.trim();
     const note = document.getElementById('fNote').value.trim();
     const selectedCard = sessionList.querySelector('.session-card.selected');
 
-    if (!selectedCard || !name || !phone || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
-      errorMsg.textContent = '請確認梯次、姓名和手機都有填寫，Email 格式也要正確';
+    if (!selectedCard || !className || !name || !phone || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+      errorMsg.textContent = '請確認梯次、班級、姓名和手機都有填寫，Email 格式也要正確';
       errorMsg.style.display = 'block';
       return;
     }
@@ -374,6 +388,7 @@
       session: session,
       sessionTime: sessionTime,
       peopleCount: count,
+      className: className,
       name: name,
       phone: phone,
       email: email,
@@ -392,6 +407,7 @@
         <div class="row"><div class="k">活動</div><div class="v">把愛畫進薑餅裡</div></div>
         <div class="row"><div class="k">梯次</div><div class="v">${esc(session)}　${esc(sessionTime)}</div></div>
         <div class="row"><div class="k">地點</div><div class="v">管理大樓 七樓</div></div>
+        <div class="row"><div class="k">班級</div><div class="v">${esc(className)}</div></div>
         <div class="row"><div class="k">份數</div><div class="v">${count} 份</div></div>
         <div class="row"><div class="k">愛心捐出</div><div class="v">${count * 2} 片小薑餅人</div></div>
         <div class="row"><div class="k">應付金額</div><div class="v">$${(count * PRICE).toLocaleString()}</div></div>
