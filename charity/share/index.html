@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分享報名海報｜把愛畫進薑餅裡</title>
+<style>
+  body{margin:0;background:#0E271F;color:#FBF6EA;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-align:center;}
+  .wrap{max-width:440px;margin:0 auto;padding:22px 18px 40px;}
+  h1{font-size:19px;letter-spacing:.1em;margin:4px 0 6px;color:#F1D99A;}
+  p{font-size:14px;line-height:1.8;color:#CFC3A5;margin:6px 0;}
+  img{width:78%;border-radius:6px;margin:14px 0;box-shadow:0 14px 30px -14px rgba(0,0,0,.8);}
+  button{display:block;width:100%;border:0;border-radius:8px;padding:16px;font-size:17px;font-weight:700;letter-spacing:.15em;color:#fff;background:#06C755;margin-top:8px;}
+  button:disabled{opacity:.5;}
+  #msg{min-height:24px;margin-top:12px;color:#F1D99A;}
+  .small{font-size:12.5px;color:#8C9A8E;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>分享報名海報給朋友</h1>
+  <p>按下方按鈕、選擇朋友或群組，<br>就會傳出這張海報；對方點海報就能報名。</p>
+  <img src="../emba-gingerbread/poster.jpg" alt="把愛畫進薑餅裡 海報">
+  <button id="shareBtn" disabled>選擇朋友傳送</button>
+  <div id="msg">載入中…</div>
+  <p class="small">請在手機 LINE 聊天室裡點連結打開這一頁。</p>
+</div>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+  const LIFF_ID = 'REPLACE_WITH_SHARE_LIFF_ID';
+  const BASE = 'https://regine843005-debug.github.io/market/charity/';
+  const REG_URL = BASE + 'emba-gingerbread/';
+  const POSTER = BASE + 'emba-gingerbread/poster.jpg';
+  const POSTER_RATIO = '1191:1685';
+
+  const btn = document.getElementById('shareBtn');
+  const msg = document.getElementById('msg');
+
+  function cardMessage() {
+    return {
+      type: 'flex',
+      altText: '把愛畫進薑餅裡｜12/26 EMBA 聖誕公益彩繪薑餅人，點我報名',
+      contents: {
+        type: 'bubble',
+        size: 'mega',
+        hero: {
+          type: 'image', url: POSTER, size: 'full',
+          aspectRatio: POSTER_RATIO, aspectMode: 'cover',
+          action: { type: 'uri', label: '報名', uri: REG_URL }
+        },
+        footer: {
+          type: 'box', layout: 'vertical', paddingAll: '10px',
+          contents: [{
+            type: 'button', style: 'primary', color: '#8E1E24', height: 'md',
+            action: { type: 'uri', label: '立即報名', uri: REG_URL }
+          }]
+        }
+      }
+    };
+  }
+
+  async function share() {
+    msg.textContent = '';
+    try {
+      if (!liff.isApiAvailable('shareTargetPicker')) {
+        msg.textContent = '這裡無法選朋友，請在手機 LINE 聊天室裡點連結打開。';
+        return;
+      }
+      const res = await liff.shareTargetPicker([cardMessage()], { isMultiple: true });
+      window.sent = cardMessage();
+      msg.textContent = res ? '已傳送，謝謝你幫忙分享！' : '已取消，沒有傳送。';
+    } catch (e) {
+      msg.textContent = '傳送失敗：' + (e && e.message ? e.message : e);
+    }
+  }
+
+  async function start() {
+    try {
+      await liff.init({ liffId: LIFF_ID });
+      if (!liff.isLoggedIn()) {
+        if (!sessionStorage.getItem('emba_share_login')) {
+          sessionStorage.setItem('emba_share_login', '1');
+          liff.login({ redirectUri: location.href.split('#')[0] });
+          return;
+        }
+        msg.textContent = '請在手機 LINE 聊天室裡點連結打開這一頁。';
+        return;
+      }
+      btn.disabled = false;
+      msg.textContent = '';
+      btn.addEventListener('click', share);
+    } catch (e) {
+      msg.textContent = '請在手機 LINE 聊天室裡點連結打開這一頁。';
+    }
+  }
+  start();
+</script>
+</body>
+</html>
