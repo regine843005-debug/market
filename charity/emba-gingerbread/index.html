@@ -279,8 +279,8 @@
           <input type="tel" id="fPhone" placeholder="方便聯繫的手機號碼">
         </div>
         <div class="field">
-          <label>Email</label>
-          <input type="email" id="fEmail" placeholder="選填，留了會收到報名確認信">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="fEmail" placeholder="會寄報名確認信給你" required>
         </div>
         <div class="field">
           <label>付款方式 <span class="req">*</span></label>
@@ -405,8 +405,8 @@
     const note = document.getElementById('fNote').value.trim();
     const selectedCard = sessionList.querySelector('.session-card.selected');
 
-    if (!selectedCard || !className || !name || !phone || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
-      errorMsg.textContent = '請確認梯次、班級、姓名和手機都有填寫，Email 格式也要正確';
+    if (!selectedCard || !className || !name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorMsg.textContent = '請確認梯次、班級、姓名、手機和 Email 都有填寫，Email 格式也要正確';
       errorMsg.style.display = 'block';
       return;
     }
