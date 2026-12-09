@@ -12,6 +12,9 @@
   img{width:78%;border-radius:6px;margin:14px 0;box-shadow:0 14px 30px -14px rgba(0,0,0,.8);}
   button{display:block;width:100%;border:0;border-radius:8px;padding:16px;font-size:17px;font-weight:700;letter-spacing:.15em;color:#fff;background:#06C755;margin-top:8px;}
   button:disabled{opacity:.5;}
+  textarea{width:100%;box-sizing:border-box;min-height:220px;border-radius:8px;border:1px solid rgba(201,162,90,.6);background:#FBF6EA;color:#2B2520;font-size:15px;line-height:1.75;padding:12px;font-family:inherit;margin-top:6px;}
+  .lbl{text-align:left;font-size:14px;color:#F1D99A;margin-top:14px;font-weight:700;letter-spacing:.08em;}
+  .reset{background:none;color:#CFC3A5;font-size:13px;padding:6px;margin:4px 0 0;font-weight:400;letter-spacing:0;text-decoration:underline;}
   #msg{min-height:24px;margin-top:12px;color:#F1D99A;}
   .small{font-size:12.5px;color:#8C9A8E;}
 </style>
@@ -19,7 +22,11 @@
 <body>
 <div class="wrap">
   <h1>分享報名海報給朋友</h1>
-  <p>按下方按鈕、選擇朋友或群組，<br>就會傳出這張海報；對方點海報就能報名。</p>
+  <p>按下方按鈕、選擇朋友或群組，會依序傳出<br>①下面這段問候文字　②海報卡片（點海報就能報名）</p>
+  <div class="lbl">① 問候文字（可以直接修改）</div>
+  <textarea id="greet"></textarea>
+  <button type="button" class="reset" id="resetBtn">恢復預設文字</button>
+  <div class="lbl">② 海報卡片</div>
   <img src="../emba-gingerbread/poster.jpg" alt="把愛畫進薑餅裡 海報">
   <button id="shareBtn" disabled>選擇朋友傳送</button>
   <div id="msg">載入中…</div>
@@ -34,6 +41,19 @@
   const POSTER = BASE + 'emba-gingerbread/poster.jpg';
   const POSTER_RATIO = '1191:1685';
 
+  const DEFAULT_GREET = `親愛的學長姐，好久不見！
+年底大家都忙，天氣也變冷了，記得多照顧自己、好好休息 🎄
+
+12/26（六）中午，我在管理大樓七樓辦了一場聖誕公益彩繪薑餅人。每買一份，就會多捐兩片愛心薑餅人，送給桃園安康啟智教養院和中和明新兒童發展中心的孩子。
+
+想邀請學長姐利用午休半小時，一起來畫一片聖誕的心意。活動資訊在下面的海報，點一下就能報名 😊
+
+113 經管組　力菁　敬上`;
+  const GREET_KEY = 'emba_share_greet_v1';
+  const greet = document.getElementById('greet');
+  greet.value = localStorage.getItem(GREET_KEY) || DEFAULT_GREET;
+  greet.addEventListener('input', () => localStorage.setItem(GREET_KEY, greet.value));
+  document.getElementById('resetBtn').addEventListener('click', () => { greet.value = DEFAULT_GREET; localStorage.removeItem(GREET_KEY); });
   const btn = document.getElementById('shareBtn');
   const msg = document.getElementById('msg');
 
@@ -67,8 +87,12 @@
         msg.textContent = '這裡無法選朋友，請在手機 LINE 聊天室裡點連結打開。';
         return;
       }
-      const res = await liff.shareTargetPicker([cardMessage()], { isMultiple: true });
-      window.sent = cardMessage();
+      const msgs = [];
+      const t = greet.value.trim();
+      if (t) msgs.push({ type: 'text', text: t });
+      msgs.push(cardMessage());
+      window.sent = msgs;
+      const res = await liff.shareTargetPicker(msgs, { isMultiple: true });
       msg.textContent = res ? '已傳送，謝謝你幫忙分享！' : '已取消，沒有傳送。';
     } catch (e) {
       msg.textContent = '傳送失敗：' + (e && e.message ? e.message : e);
