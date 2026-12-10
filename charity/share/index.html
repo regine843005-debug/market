@@ -41,15 +41,16 @@
   const POSTER = BASE + 'emba-gingerbread/poster.jpg?v=10';
   const POSTER_RATIO = '1191:1685';
 
-  const DEFAULT_GREET = `親愛的學長姐，好久不見！
-年底大家都忙，天氣也變冷了，記得多照顧自己、好好休息 🎄
+  const DEFAULT_GREET = `親愛的學長姐：
+我是 113 經管組的力菁 🎄 非常感謝學長的鼓勵，
 
-12/26（六）中午，我在管理大樓七樓辦了一場聖誕公益彩繪薑餅人。每買一份，就會多捐兩片愛心薑餅人，送給桃園安康啟智教養院和中和明新兒童發展中心的孩子。
+12/26（六）中午，我想發起一個「聖誕公益彩繪薑餅人」活動。
+我們用半小時彩繪薑餅人，把祝福的心意送給弱勢族群。
 
-想邀請學長姐利用午休半小時，一起來畫一片聖誕的心意。活動資訊在下面的海報，點一下就能報名 😊
+活動資訊在下方，歡迎您共襄盛舉，一起做愛心 😊
 
-113 經管組　力菁　敬上`;
-  const GREET_KEY = 'emba_share_greet_v1';
+113 經管組　力菁　敬邀`;
+  const GREET_KEY = 'emba_share_greet_v2';
   const greet = document.getElementById('greet');
   greet.value = localStorage.getItem(GREET_KEY) || DEFAULT_GREET;
   greet.addEventListener('input', () => localStorage.setItem(GREET_KEY, greet.value));
